@@ -1,4 +1,4 @@
-prodotto = input("Cosa'hai comprato? ")
+prodotto = input("Cos'hai comprato? ")
 prezzo = float(input("Prezzo al Kg: "))
 kg = float(input("Quanti Kg hai comprato? "))
 costo = prezzo * kg
