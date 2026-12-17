@@ -42,7 +42,6 @@ Cosa ho usato:
 - `for` per scorrere lo storico
 
 ## Prossime versioni
-- **v1 – liste**: si ricorda lo storico della chat
 - **v2 – funzioni**: codice organizzato in pezzi, tipo `rispondi(domanda)`
 - **v3 – dizionari e file**: una memoria che resta anche dopo averlo chiuso
 - **v4 – API**: collegato a una vera IA
