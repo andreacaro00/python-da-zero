@@ -30,6 +30,17 @@ Limiti:
 - capisce solo le frasi scritte **identiche** (maiuscole e `?` comprese)
 - non si ricorda niente di quello che ci siamo detti
 
+### v1 – Memoria della chat (lezione 4)
+File: `assistente_v1.py`
+
+Novità:
+- salva ogni messaggio in una lista `storico`
+- se scrivi `storico` ti elenca tutto quello che gli hai scritto
+
+Cosa ho usato:
+- lista vuota `storico = []` e `.append()`
+- `for` per scorrere lo storico
+
 ## Prossime versioni
 - **v1 – liste**: si ricorda lo storico della chat
 - **v2 – funzioni**: codice organizzato in pezzi, tipo `rispondi(domanda)`
