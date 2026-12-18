@@ -41,7 +41,15 @@ Cosa ho usato:
 - lista vuota `storico = []` e `.append()`
 - `for` per scorrere lo storico
 
+### v2 – Codice organizzato in funzioni (lezione 5)
+File: `assistente_v2.py`
+
+Novità:
+- `rispondi(domanda, nome)` sceglie la risposta e la restituisce con `return`
+- `mostra_storico(storico)` stampa la chat
+- il `while` adesso è cortissimo e si legge come una frase
+
+
 ## Prossime versioni
-- **v2 – funzioni**: codice organizzato in pezzi, tipo `rispondi(domanda)`
 - **v3 – dizionari e file**: una memoria che resta anche dopo averlo chiuso
 - **v4 – API**: collegato a una vera IA
