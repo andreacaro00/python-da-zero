@@ -5,7 +5,6 @@ print(quadrato(5))
 
 def e_maggiorenne(eta):
     if eta >= 18:
-        
         return True
     else:
         return False
