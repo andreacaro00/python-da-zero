@@ -11,3 +11,4 @@ Il mio percorso per imparare Python verso il machine learning e un assistente IA
 - [Lezione 6 - Dizionari](lezione-06)
 ## Progetto
 - [Il mio assistente IA](assistente)
+- [Palestra Mosh](palestra-mosh)
