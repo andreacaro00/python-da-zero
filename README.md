@@ -8,5 +8,6 @@ Il mio percorso per imparare Python verso il machine learning e un assistente IA
 - [Lezione 3 - Cicli for e while](lezione-03)
 - [Lezione 4 - Liste](lezione-04)
 - [Lezione 5 - Funzioni](lezione-05)
+- [Lezione 6 - Dizionari](lezione-06)
 ## Progetto
 - [Il mio assistente IA](assistente)

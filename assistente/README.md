@@ -49,7 +49,15 @@ Novità:
 - `mostra_storico(storico)` stampa la chat
 - il `while` adesso è cortissimo e si legge come una frase
 
+### v3 – Risposte in un dizionario (lezione 6)
+File: `assistente_v3.py`
+
+Novità:
+- le risposte stanno in un dizionario `domanda → risposta`: aggiungerne una è una riga sola
+- capisce anche le maiuscole grazie a `.lower()`
+
+
 
 ## Prossime versioni
-- **v3 – dizionari e file**: una memoria che resta anche dopo averlo chiuso
-- **v4 – API**: collegato a una vera IA
+- **v4 – file**: una memoria che resta anche dopo averlo chiuso
+- **v5 – API**: collegato a una vera IA
