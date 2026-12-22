@@ -1,0 +1,43 @@
+def rispondi(domanda, nome):
+    risposte = {
+        "ciao": f"Ciao {nome}!",
+        "come stai": f"Benissimo grazie, {nome}!",
+        "quanto fa 7*8": f"{7*8}",
+        "cosa fai": "ti aiuto a programmare",
+        "esci": f"a presto {nome}!"
+    }
+    return risposte.get(domanda, "Non ho capito sto ancora imparando")
+
+def mostra_storico(storico):
+    print("Assistente: ecco cosa mi hai scritto:")
+    for messaggio in storico:
+        print("-", messaggio)
+
+import os
+
+if os.path.exists("nome.txt"):
+    with open("nome.txt", "r", encoding="utf-8") as file:
+        nome = file.read().strip()
+    print(f"Bentornato {nome}!")
+else:
+    nome = input("Ciao! Come ti chiami? ")
+    with open("nome.txt", "w", encoding="utf-8") as file:
+        file.write(nome)
+    print(f"Piacere {nome}, sono il tuo assistente. Scrivi 'esci' per chiudere.")
+
+
+domanda = ""
+storico = []
+
+while domanda != "esci":
+    domanda = input("Tu: ").lower()
+    storico.append(domanda)
+    with open("storico.txt", "a", encoding="utf-8") as file:
+        file.write(f"{domanda}\n")
+    if domanda == "storico":
+        mostra_storico(storico)
+    else:
+        risposta = rispondi(domanda, nome)
+        print("Assistente:", risposta)
+    
+   

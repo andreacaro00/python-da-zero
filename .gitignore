@@ -223,3 +223,5 @@ __marimo__/
 .streamlit/secrets.toml
 # Dati personali dei miei programmi
 diario.txt
+assistente/nome.txt
+assistente/storico.txt
