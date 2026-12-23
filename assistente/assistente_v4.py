@@ -28,7 +28,10 @@ else:
 
 domanda = ""
 storico = []
-
+if os.path.exists("storico.txt"):
+    with open("storico.txt", "r", encoding="utf-8") as file:
+        for riga in file:
+            storico.append(riga.strip())
 while domanda != "esci":
     domanda = input("Tu: ").lower()
     storico.append(domanda)
@@ -40,4 +43,3 @@ while domanda != "esci":
         risposta = rispondi(domanda, nome)
         print("Assistente:", risposta)
     
-   
