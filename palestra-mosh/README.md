@@ -7,7 +7,7 @@ Li faccio dopo ogni lezione per esercitarmi; il progetto principale resta [l'ass
 | # | Progetto | Difficoltà | File | Stato |
 |---|----------|-----------|------|-------|
 | 1 | Lancio dei dadi | 2/10 | `01_dado.py` | ✅ base (bonus da fare) |
-| 2 | Indovina il numero | 3/10 | | ⏳ |
+| 2 | Indovina il numero | 3/10 | | ⏳ | ✅
 
 ## Cosa ho imparato
 ### 01 – Dado
