@@ -1,0 +1,55 @@
+import requests
+import os
+
+def rispondi(domanda, nome):
+    risposte = {
+        "ciao": f"Ciao {nome}!",
+        "come stai": f"Benissimo grazie, {nome}!",
+        "quanto fa 7*8": f"{7*8}",
+        "cosa fai": "ti aiuto a programmare",
+        "esci": f"a presto {nome}!"
+    }
+    return risposte.get(domanda, chiedi_ia(domanda))
+
+def chiedi_ia(domanda):
+    risposta = requests.post(
+        "http://localhost:11434/api/generate",
+        json={"model": "llama3.2:3b", "prompt": domanda, "stream": False}
+    )
+    dati = risposta.json()
+    return dati["response"]
+
+def mostra_storico(storico):
+    print("Assistente: ecco cosa mi hai scritto:")
+    for messaggio in storico:
+        print("-", messaggio)
+
+if os.path.exists("nome.txt"):
+    with open("nome.txt", "r", encoding="utf-8") as file:
+        nome = file.read().strip()
+    print(f"Bentornato {nome}!")
+else:
+    nome = input("Ciao! Come ti chiami? ")
+    with open("nome.txt", "w", encoding="utf-8") as file:
+        file.write(nome)
+    print(f"Piacere {nome}, sono il tuo assistente. Scrivi 'esci' per chiudere.")
+
+
+domanda = ""
+storico = []
+if os.path.exists("storico.txt"):
+    with open("storico.txt", "r", encoding="utf-8") as file:
+        for riga in file:
+            storico.append(riga.strip())
+while domanda != "esci":
+    domanda = input("Tu: ").lower()
+    if domanda == "storico":
+        mostra_storico(storico)
+    elif domanda == "esci":
+        print(f"Assistente: a presto {nome}!")
+    else:
+        with open("storico.txt", "a", encoding="utf-8") as file:
+                file.write(f"{domanda}\n")
+        storico.append(domanda)
+        risposta = rispondi(domanda, nome)
+        print("Assistente:", risposta)
