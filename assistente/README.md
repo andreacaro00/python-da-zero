@@ -56,6 +56,21 @@ Novità:
 - le risposte stanno in un dizionario `domanda → risposta`: aggiungerne una è una riga sola
 - capisce anche le maiuscole grazie a `.lower()`
 
+### v4 – Memoria su file (lezione 7)
+File: `assistente_v4.py`
+
+Novità:
+- si ricorda il mio nome: la seconda volta dice "Bentornato"
+- salva ogni messaggio in `storico.txt` e lo ricarica all'avvio
+- il comando `storico` mostra anche le chat delle volte precedenti; `storico` ed `esci` non vengono salvati (grazie a un `elif`)
+
+Cosa ho usato:
+- `with open(...)` nei modi `"w"`, `"a"`, `"r"`
+- `os.path.exists()` per capire se è la prima volta
+- `.strip()` per pulire le righe lette
+
+Da lanciare da dentro `assistente`: `nome.txt` e `storico.txt` sono nel `.gitignore`.
+
 
 
 ## Prossime versioni

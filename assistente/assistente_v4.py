@@ -34,12 +34,13 @@ if os.path.exists("storico.txt"):
             storico.append(riga.strip())
 while domanda != "esci":
     domanda = input("Tu: ").lower()
-    storico.append(domanda)
-    with open("storico.txt", "a", encoding="utf-8") as file:
-        file.write(f"{domanda}\n")
     if domanda == "storico":
         mostra_storico(storico)
+    elif domanda == "esci":
+        print(f"Assistente: a presto {nome}!")
     else:
+        with open("storico.txt", "a", encoding="utf-8") as file:
+                file.write(f"{domanda}\n")
+        storico.append(domanda)
         risposta = rispondi(domanda, nome)
         print("Assistente:", risposta)
-    
