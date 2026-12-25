@@ -74,5 +74,4 @@ Da lanciare da dentro `assistente`: `nome.txt` e `storico.txt` sono nel `.gitign
 
 
 ## Prossime versioni
-- **v4 – file**: una memoria che resta anche dopo averlo chiuso
 - **v5 – API**: collegato a una vera IA
