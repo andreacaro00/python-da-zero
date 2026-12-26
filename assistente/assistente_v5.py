@@ -1,5 +1,6 @@
 import requests
 import os
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
 def rispondi(domanda, nome):
     risposte = {
@@ -9,7 +10,10 @@ def rispondi(domanda, nome):
         "cosa fai": "ti aiuto a programmare",
         "esci": f"a presto {nome}!"
     }
-    return risposte.get(domanda, chiedi_ia(domanda))
+    if domanda in risposte:
+        return risposte[domanda]
+    else:
+        return chiedi_ia(domanda)
 
 def chiedi_ia(domanda):
     risposta = requests.post(

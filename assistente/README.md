@@ -71,7 +71,18 @@ Cosa ho usato:
 
 Da lanciare da dentro `assistente`: `nome.txt` e `storico.txt` sono nel `.gitignore`.
 
+### v5 – Collegato a una vera IA (lezione 8)
+File: `assistente_v5.py`
 
+Novità:
+- se la domanda è nel dizionario risponde subito, altrimenti chiede all'IA locale (Ollama, `llama3.2:3b`)
+- l'IA viene chiamata solo quando serve: risposte istantanee per le domande note
+- i file (`nome.txt`, `storico.txt`) nascono sempre nella cartella `assistente`, da qualunque posto lo lancio
 
-## Prossime versioni
-- **v5 – API**: collegato a una vera IA
+Cosa ho usato:
+- `requests.post` e il JSON (= dizionario)
+- la funzione `chiedi_ia(domanda)`
+- `if domanda in risposte` / `else` per scegliere chi risponde
+- `os.chdir(os.path.dirname(os.path.abspath(__file__)))`: `__file__` è l'indirizzo del programma, lo riempie Python
+
+Prima di lanciarlo: Ollama acceso e `(.venv)` attivo.
