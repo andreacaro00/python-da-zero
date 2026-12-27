@@ -86,3 +86,15 @@ Cosa ho usato:
 - `os.chdir(os.path.dirname(os.path.abspath(__file__)))`: `__file__` è l'indirizzo del programma, lo riempie Python
 
 Prima di lanciarlo: Ollama acceso e `(.venv)` attivo.
+
+### v6 – L'IA ha memoria
+File: `assistente_v6.py`
+
+Novità:
+- Ora l'assistente IA ha una memoria. Quando gli chiedi "Chi è Dante?" risponde, e se continui con altre domande non devi ripetere di chi stai parlando.
+
+Cosa ho usato:
+- Una lista di dizionari con `role` (chi parla) e `content` (cosa dice).
+- `/api/chat` al posto di `/api/generate` per proseguire la conversazione
+- la risposta in `data["message]["content"]`
+- come fa a ricordare? L'IA non ha memoria: `conversation.append` aggiunge ogni domanda e ogni risposta alla lista `conversation`, e a ogni messaggio le mando **tutta la lista**, così rilegge la conversazione e sa di cosa stiamo parlando
