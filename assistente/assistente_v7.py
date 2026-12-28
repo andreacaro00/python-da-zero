@@ -17,7 +17,7 @@ def rispondi(domanda, nome):
         return question_ia(domanda)
  
 conversation = [
-    {"role": "system", "content": "sei il mio assistente personale, ti chiami Jarvis. Io mi chiamo Andrea, sei educato, qualche volta ironico (dipenderà dal contesto). Rispondi in modo informale in italiano e vai al punto senza dilungarti troppo"}
+    {"role": "system", "content": "sei il mio assistente personale, ti chiami Jarvis. Io mi chiamo Andrea, sei educato, rispondi in modo informale in italiano e vai al punto senza dilungarti troppo"}
 ]
 
 
@@ -27,7 +27,7 @@ def question_ia(question):
     # mando tutto il quaderno
     answer = requests.post(
         "http://localhost:11434/api/chat",
-        json = {"model": "llama3.2:3b", "messages": conversation, "stream": False}
+        json = {"model": "llama3.1:8b", "messages": conversation, "stream": False}
     )
     # ricevo la risposta
     data = answer.json()
