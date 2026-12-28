@@ -26,21 +26,23 @@ def decidi_vincitore(scelta_giocatore, scelta_cpu):
     else:
         return "Il Computer ha vinto"
 
-while True:
-    scelta_giocatore = chiedi_scelta()
-    scelta_cpu = random.choice(scelte)
+def gioca():
+    while True:
+        scelta_giocatore = chiedi_scelta()
+        scelta_cpu = random.choice(scelte)
 
-    mostra_scelte(scelta_giocatore, scelta_cpu)
+        mostra_scelte(scelta_giocatore, scelta_cpu)
 
-    risultato = decidi_vincitore(scelta_giocatore, scelta_cpu)
-    print(risultato)
+        risultato = decidi_vincitore(scelta_giocatore, scelta_cpu)
+        print(risultato)
 
-    vuoi_continuare = input('Continuiamo? (s/n): ').lower()
+        vuoi_continuare = input('Continuiamo? (s/n): ').lower()
 
-    if vuoi_continuare == 'n':
-        print("Grazie per aver giocato!")
-        break
+        if vuoi_continuare == 'n':
+            print("Grazie per aver giocato!")
+            break
 
+gioca()
 
  
     
