@@ -98,3 +98,17 @@ Cosa ho usato:
 - `/api/chat` al posto di `/api/generate` per proseguire la conversazione
 - la risposta in `data["message]["content"]`
 - come fa a ricordare? L'IA non ha memoria: `conversation.append` aggiunge ogni domanda e ogni risposta alla lista `conversation`, e a ogni messaggio le mando **tutta la lista**, così rilegge la conversazione e sa di cosa stiamo parlando
+
+### v7 – L'IA ha personalità
+File: `assistente_v7.py`
+
+Novità:
+- Ora l'assistente ha un nome e una personalità tutta sua. Se le chiedi come si chiama o se la chiami per nome ti risponde.
+
+Cosa ho usato:
+- In `conversation = []` ho inserito un messaggio con `"role": "system"` che dice all'IA chi è e come deve rispondere 
+- Ora è come un quaderno e i ruoli sono tre:
+- `user = io` sono io che scrivo nel quaderno facendo le domande
+- `assistant =` è l'IA che calcola e modula le risposte
+- `system =` è la copertina scritta una volta sola all'inizio, ogni volta che faccio una nuova domanda l'IA rilegge la copertina con le istruzioni e poi mi risponde
+- Ho cambiato il modello passando da `llama3.2:3b` a `llama3.1:8b` perché le risposte in italiano non erano precise
