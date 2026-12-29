@@ -1,3 +1,4 @@
+from datetime import datetime
 import requests
 import os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
@@ -17,13 +18,15 @@ def rispondi(domanda, nome):
         return question_ia(domanda)
  
 conversation = [
-    {"role": "system", "content": "sei il mio assistente personale, ti chiami Jarvis. Io mi chiamo Andrea, sei educato, rispondi in modo informale in italiano e vai al punto senza dilungarti troppo"}
+    {"role": "system", "content": "sei il mio assistente personale, ti chiami Jarvis. Io mi chiamo Andrea, sei educato, rispondi in modo informale in italiano e vai al punto senza dilungarti troppo. Usa data e ora solo se te le chiedo entrambi."}
 ]
 
 
 def question_ia(question):
+    # aggiungo l'ora a ogni domanda
+    adesso = datetime.now().strftime("%d/%m/%y %H:%M")
     # aggiungo la mia domanda al quaderno
-    conversation.append({"role": "user", "content": question})
+    conversation.append({"role": "user", "content": f"Sono le {adesso}. Domanda {question}"})
     # mando tutto il quaderno
     answer = requests.post(
         "http://localhost:11434/api/chat",

@@ -104,6 +104,7 @@ File: `assistente_v7.py`
 
 Novità:
 - Ora l'assistente ha un nome e una personalità tutta sua. Se le chiedi come si chiama o se la chiami per nome ti risponde.
+- Con datetime passo data e ora a ogni domanda, così l'IA non se le inventa
 
 Cosa ho usato:
 - In `conversation = []` ho inserito un messaggio con `"role": "system"` che dice all'IA chi è e come deve rispondere 
