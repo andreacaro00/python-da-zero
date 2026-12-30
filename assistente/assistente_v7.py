@@ -5,7 +5,6 @@ import os
 # lavoro sempre nella cartella del file, anche se lancio dalla radice
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
-
 # risposte pronte: se la domanda è nel dizionario rispondo io, altrimenti chiedo all'IA
 def answer(question, name):
     answers = {
@@ -24,16 +23,24 @@ def answer(question, name):
 
 # apro il quaderno: la copertina (system) dice all'IA chi è e come deve rispondere
 conversation = [
-    {"role": "system", "content": "sei il mio assistente personale, ti chiami Jarvis. Io mi chiamo Andrea, sei educato, rispondi in modo informale in italiano e vai al punto senza dilungarti troppo. Usa data e ora solo se te le chiedo entrambi."}
+    {"role": "system", "content": """Sei il mio assistente personale, ti chiami Jarvis.
+Io mi chiamo Andrea.
+Sei educato.
+Rispondi in modo informale, in Italiano senza dilungarti troppo
+Se ti chiedo l'ora rispondi solo con l'ora precisa, senza la data"""}
 ]
 
+# giorni della settimana: posizione 0 = lunedì, come weekday() e ora
+def get_time():
+    days = ["Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato", "Domenica"]
+    now = datetime.now().strftime("%d/%m/%Y %H:%M")
+    today = days[datetime.now().weekday()]
+    return f"{today} {now}"
 
 # chiedo all'IA: aggiungo la domanda al quaderno, lo mando e salvo la risposta
 def question_ia(question):
-    # aggiungo l'ora a ogni domanda
-    now = datetime.now().strftime("%d/%m/%y %H:%M")
     # aggiungo la mia domanda al quaderno
-    conversation.append({"role": "user", "content": f"Sono le {now}. Domanda {question}"})
+    conversation.append({"role": "user", "content": f"Data e ora: {get_time()}. Domanda: {question}"})
     # mando tutto il quaderno
     response = requests.post(
         "http://localhost:11434/api/chat",
