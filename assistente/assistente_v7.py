@@ -27,7 +27,7 @@ conversation = [
 Io mi chiamo Andrea.
 Sei educato.
 Rispondi in modo informale, in Italiano senza dilungarti troppo
-Se ti chiedo l'ora rispondi solo con l'ora precisa, senza la data"""}
+Se ti chiedo l'ora rispondi in modo completo, senza aggiungere la data"""}
 ]
 
 # giorni della settimana: posizione 0 = lunedì, come weekday() e ora
