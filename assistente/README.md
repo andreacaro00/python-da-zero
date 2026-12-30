@@ -114,3 +114,5 @@ Cosa ho usato:
 - `system =` è la copertina scritta una volta sola all'inizio, ogni volta che faccio una nuova domanda l'IA rilegge la copertina con le istruzioni e poi mi risponde
 - Ho cambiato il modello passando da `llama3.2:3b` a `llama3.1:8b` perché le risposte in italiano non erano precise
 - `get_time()`: funzione che consegna giorno, data e ora esatti; `question_ia` li mette nel post-it di ogni domanda
+- Le istruzioni dell'IA sono nel file `instructions_ia.md` (privato, nel .gitignore). Con `if os.path.exists` lo leggo e lo metto nella copertina (`system`); se il file non esiste, con `else` uso un'istruzione di base.
+- Su GitHub c'è `instructions_ia.example.md`: un modello da copiare e completare.

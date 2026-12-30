@@ -20,15 +20,15 @@ def answer(question, name):
     else:
         return question_ia(question)
 
+if os.path.exists("instructions_ia.md"):
+    with open("instructions_ia.md", "r", encoding="utf-8") as file:
+        instructions_ia = file.read().strip()
+else:
+    instructions_ia = "Sei un assistente gentile. Rispondi in italiano."
 
 # apro il quaderno: la copertina (system) dice all'IA chi è e come deve rispondere
 conversation = [
-    {"role": "system", "content": """Sei il mio assistente personale, ti chiami Jarvis.
-Io mi chiamo Andrea.
-Sei educato.
-Rispondi in modo informale, in Italiano senza dilungarti troppo
-Se ti chiedo l'ora rispondi in modo completo, senza aggiungere la data"""}
-]
+    {"role": "system", "content": instructions_ia}]
 
 # giorni della settimana: posizione 0 = lunedì, come weekday() e ora
 def get_time():
