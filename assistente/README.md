@@ -113,3 +113,4 @@ Cosa ho usato:
 - `assistant =` è l'IA che calcola e modula le risposte
 - `system =` è la copertina scritta una volta sola all'inizio, ogni volta che faccio una nuova domanda l'IA rilegge la copertina con le istruzioni e poi mi risponde
 - Ho cambiato il modello passando da `llama3.2:3b` a `llama3.1:8b` perché le risposte in italiano non erano precise
+- `get_time()`: funzione che consegna giorno, data e ora esatti; `question_ia` li mette nel post-it di ogni domanda
