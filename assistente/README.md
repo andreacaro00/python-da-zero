@@ -116,3 +116,14 @@ Cosa ho usato:
 - `get_time()`: funzione che consegna giorno, data e ora esatti; `question_ia` li mette nel post-it di ogni domanda
 - Le istruzioni dell'IA sono nel file `instructions_ia.md` (privato, nel .gitignore). Con `if os.path.exists` lo leggo e lo metto nella copertina (`system`); se il file non esiste, con `else` uso un'istruzione di base.
 - Su GitHub c'è `instructions_ia.example.md`: un modello da copiare e completare.
+
+### v8 – L'IA ha una memoria a breve termine
+File: `assistente_v8.py`
+
+Novità:
+- Ora l'assistente ha una memoria breve: all'IA mando solo la copertina e le ultime 10 pagine, così risponde più veloce anche nelle chat lunghe. In cambio dimentica le cose più vecchie (prova del gatto Briciola).
+
+Cosa ho usato:
+- `len()` per tenere traccia della lunghezza di `conversation` e dare un limite al numero di domande da ricordare
+- la posizione `[0]` per prendere la copertina, che non va mai dimenticata, e la fetta `[-10:]` per le ultime 10 pagine della memoria breve con i due punti altrimenti sarebbe una pagina sola
+- `if` ed `else`: se il quaderno è corto lo mando intero, altrimenti la copertina verrebbe mandata due volte
