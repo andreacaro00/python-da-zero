@@ -37,6 +37,8 @@ print(a)
 
 **Errore tipico:** chiamo la funzione e non uso quello che consegna, quindi va perso.
 
+**Regola mia:** se non lo scrive, non lo può sapere. Senza `=` il risultato va perso.
+
 **Domanda:** cosa stampa `print(a)`? E il risultato di `doppio(a)` che fine fa?
 
 <details><summary>Risposta</summary>
@@ -137,3 +139,92 @@ print(prezzi.get("uova", "non disponibile"))
 latte, 1.2, non disponibile. Con <code>prezzi["uova"]</code> esce un <code>KeyError</code>: il secondo valore di <code>.get</code> è la risposta di riserva.
 </details>
 
+## 7. Pezzi di lista
+
+**A cosa serve:** le quadre dopo il nome di una lista prendono un elemento, `[0]`, o una fetta, `[-2:]`.
+
+```python
+pagine = ["copertina", "lunedì", "martedì", "mercoledì", "giovedì"]
+
+finestra = [pagine[0]] + pagine[-2:]
+print(finestra)
+```
+
+**Errore tipico:** unisco un elemento a una lista senza metterlo tra quadre.
+
+**Domanda:** cosa stampa? E perché `pagine[0]` vuole altre quadre e la fetta no?
+
+<details><summary>Risposta</summary>
+['copertina', 'mercoledì', 'giovedì']. Il + unisce lista con lista: <code>pagine[0]</code> è un testo, la fetta è già una lista.
+</details>
+
+## 8. Virgolette sì o no
+
+**A cosa serve:** con le virgolette è testo, senza è un nome che Python va a cercare.
+
+```python
+frutto = "mela"
+
+print(frutto)
+print("frutto")
+print("Mangio una {frutto}")
+print(f"Mangio una {frutto}")
+```
+
+**Errore tipico:** metto tra virgolette una variabile, o dimentico la `f`.
+
+**Domanda:** cosa stampano le quattro righe? E cosa succede con `print(mela)`?
+
+<details><summary>Risposta</summary>
+mela, frutto, Mangio una {frutto}, Mangio una mela. Con <code>print(mela)</code> esce un <code>NameError</code>: cerca una variabile che si chiama mela e non la trova.
+</details>
+
+## 9. Lista di dizionari
+
+**A cosa serve:** tiene insieme tante cose con la stessa struttura, come domande o contatti.
+
+```python
+contatti = [
+    {"nome": "Luca", "eta": 30},
+    {"nome": "Sara", "eta": 25}
+]
+
+print(contatti[1]["eta"])
+
+for contatto in contatti:
+    print(f"{contatto['nome']} ha {contatto['eta']} anni")
+```
+
+**Errore tipico:** mi fermo al dizionario intero, o uso la chiave sulla lista.
+
+**Domanda:** cosa contiene `contatto` a ogni giro? E perché `contatti["nome"]` dà errore?
+
+<details><summary>Risposta</summary>
+Un dizionario intero. <code>contatti</code> è una lista e vuole un numero: prima il cassetto, <code>[1]</code>, poi la chiave, <code>["eta"]</code>.
+</details>
+
+## 10. Parametri sì o no
+
+**A cosa serve:** tra le parentesi va quello che la funzione non può sapere da sola.
+
+```python
+import random
+
+def lancia_dado():
+    return random.randint(1, 6)
+
+def raddoppia(n):
+    return n * 2
+
+numero = lancia_dado()
+print(numero)
+print(raddoppia(numero))
+```
+
+**Errore tipico:** metto un parametro che non serve, o due lavori in una funzione sola.
+
+**Domanda:** perché `lancia_dado` ha le parentesi vuote e `raddoppia` no?
+
+<details><summary>Risposta</summary>
+Il dado trova il numero da solo. A <code>raddoppia</code> devi dire tu quale numero raddoppiare.
+</details>
