@@ -29,3 +29,10 @@ Li faccio dopo ogni lezione per esercitarmi; il progetto principale resta [l'ass
 - le parentesi intorno a ogni coppia, e quella grande che permette di andare a capo dentro l'`elif`, l'uso un `or` = basta che una delle tre combinazioni vincenti sia vera; `and` = devono essere vere tutte
 - `not in` + `continue`: se la scelta non è valida, salto il resto e ricomincio il giro
 - dizionario `emoji` per trasformare la lettera nell'emoji: `emoji[scelta_giocatore]`
+
+### 04 – Quiz
+Quiz a risposta multipla: fa le domande, controlla le risposte e alla fine dà il punteggio.
+- una lista `domande` di dizionari: ognuno ha la domanda, le scelte (un dizionario dentro il dizionario) e la risposta giusta
+- un ciclo `for` come motore del quiz, con dentro un secondo `for` e `.items()` per stampare le scelte
+- `.upper()` per accettare anche le risposte minuscole
+- `punteggio = 0` prima del ciclo e `punteggio += 1` per le risposte giuste; `len(domande)` per il totale delle domande
